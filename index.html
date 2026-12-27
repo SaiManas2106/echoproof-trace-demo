@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>EchoProof AI · Who measured the 25% speedup?</title>
+<meta name="description" content="Follow four reports back to two experiments. Switch between three recorded Sentry traces and watch the 90-second EchoProof demo.">
+<meta property="og:title" content="EchoProof AI · Who measured the 25% speedup?">
+<meta property="og:description" content="A Python capacity decision in 90 seconds, with three recorded Sentry traces.">
+<meta property="og:image" content="https://saimanas2106.github.io/echoproof-trace-demo/media/cover.png">
+<meta name="theme-color" content="#0a322d">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="review.js"></script>
+</head>
+<body>
+<a class="skip" href="#decision">Skip to decision</a>
+<header><div class="wrap bar">
+<a class="brand" href="#decision" aria-label="EchoProof AI home"><svg aria-hidden="true" viewBox="0 0 42 42" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="20" cy="21" r="18"/><circle cx="24" cy="21" r="13"/><circle cx="28" cy="21" r="8"/></svg>EchoProof <sup>AI</sup></a>
+<nav aria-label="Demo"><a href="#compare">Compare runs</a><a href="#film">Film</a><a href="#evidence">Sentry evidence</a></nav>
+</div></header>
+<main id="decision">
+<div class="wrap intro">
+<div class="story">
+<p class="label">Python 3.10 to 3.11 &nbsp; / &nbsp; Capacity review</p>
+<h1>Does a <em>25% speedup</em> justify fewer servers?</h1>
+<p class="lead">Four reports pointed to two experiments. Only one measured that average. Neither tested our service.</p>
+<p>Llama groups reports by experiment. EchoProof checks the citations and tests each group against the exact claim.</p>
+<div class="actions"><a href="#film" class="play" id="start"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1L15 8L2 15Z"/></svg>Watch 90 seconds</a><a href="#compare" class="try">Try the comparison</a></div>
+</div>
+<section class="panel" id="compare" aria-label="Compare three recorded Sentry traces">
+<p class="label">Recorded runs &nbsp; / &nbsp; Same four reports</p>
+<h2>Which experiments count?</h2>
+<div id="choices" role="group" aria-label="Select a recorded run" hidden>
+<button type="button" aria-label="Baseline, 25% average" aria-controls="reading" aria-pressed="false">Baseline<span>25% average</span></button>
+<button type="button" aria-label="Checked, 25% average" aria-controls="reading" aria-pressed="true">Checked<span>25% average</span></button>
+<button type="button" aria-label="Checked, any gain" aria-controls="reading" aria-pressed="false">Checked<span>Any gain</span></button>
+</div>
+<div id="reading" data-count="1" aria-live="polite" aria-atomic="true">
+<div class="map">
+<div class="reports"><span>CPython</span><span>AWS</span><span>Real Python</span><span>Phoronix</span></div>
+<svg class="paths" aria-hidden="true" viewBox="0 0 110 160" preserveAspectRatio="none" fill="none">
+<path d="M0 20C55 20 55 60 110 60M0 60H110M0 100C55 100 55 60 110 60"/>
+<path class="single" d="M0 140H110"/>
+</svg>
+<div class="tests">
+<div><strong>CPython suite</strong><span>Counts once</span></div>
+<div class="single"><strong>Phoronix suite</strong><span id="ph">Excluded</span></div>
+</div>
+</div>
+<div class="readout"><span id="verdict">2 proposed · 1 counted</span><a id="trace" href="#fig-resolve-origins">47cab85d</a></div>
+<p id="why">The Phoronix summary reported a gain without an average. Only CPython supplied 25%.</p>
+<p id="stats">1 model call · 7 tools · 450 tokens · 11.84 s</p>
+</div>
+<noscript><p>Baseline counted two for 25%. The checked run counted one. For any gain, both qualify.</p></noscript>
+</section>
+</div>
+<section class="wrap decision"><div><p class="label">Capacity decision</p><h2>Run a pilot. Keep the forecast.</h2></div><p>Replay the same traffic on both versions. Compare requests per second at the same p99 latency target before budgeting for fewer servers.</p></section>
+<section class="cinema" id="film"><div class="wrap">
+<div class="heading"><div><p class="label">Narrated demo &nbsp; / &nbsp; 90 seconds</p><h2>Follow the agent in Sentry</h2></div><a href="media/EchoProof-demo-v75.mp4">Open MP4</a></div>
+<div class="screen">
+<video id="movie" controls playsinline preload="metadata" width="1600" height="900" poster="media/poster.jpg" aria-label="EchoProof benchmark review with English narration and open captions" aria-describedby="recorded">
+<source src="media/EchoProof-demo-v75.mp4" type="video/mp4">
+<track kind="captions" label="English" srclang="en" src="media/EchoProof-demo-v75.vtt">
+<a href="media/EchoProof-demo-v75.mp4">Play the MP4</a>
+</video>
+<div class="rail">
+<p class="label">Jump to a moment</p>
+<div id="chapters" hidden>
+<button type="button" data-at="0"><b>0:00</b>The capacity claim</button>
+<button type="button" data-at="18"><b>0:18</b>Watch the agent run</button>
+<button type="button" data-at="36"><b>0:36</b>Inspect the decision</button>
+<button type="button" data-at="49.5"><b>0:49</b>Find six missed checks</button>
+<button type="button" data-at="66.6"><b>1:06</b>Explain 284 tokens</button>
+</div>
+<p id="recorded">Recorded local inference with Llama 3.2 3B via Ollama. The model wait is sped up. English captions are visible in the film.</p>
+<p id="help" role="status" hidden>Use the play control or open the MP4 directly.</p>
+</div>
+</div>
+<details id="transcript"><summary>Read the transcript</summary><ol><li><a href="media/EchoProof-demo-v75.mp4#t=0.0" data-at="0.0"><b>0:00</b><span>Would you plan for a 25% speedup by upgrading Python?</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=5.55" data-at="5.55"><b>0:05</b><span>My first agent counted two independent tests.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=10.0" data-at="10.0"><b>0:10</b><span>Sentry showed zero errors across three runs.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=14.0" data-at="14.0"><b>0:14</b><span>But did both tests show 25%?</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=18.0" data-at="18.0"><b>0:18</b><span>I gave EchoProof four summaries and two links.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=22.3" data-at="22.3"><b>0:22</b><span>Llama grouped the reports by who ran the tests.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=26.6" data-at="26.6"><b>0:26</b><span>Tools checked the methods and both citations.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=30.5" data-at="30.5"><b>0:30</b><span>Two articles cited the same experiment. That left two tests.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=36.0" data-at="36.0"><b>0:36</b><span>The model proposed two. I traced what happened next.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=40.5" data-at="40.5"><b>0:40</b><span>I checked for that exact average. One test dropped out.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=45.2" data-at="45.2"><b>0:45</b><span>Only CPython supported that average.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=49.5" data-at="49.5"><b>0:49</b><span>Then I spotted a suspiciously short span in Sentry.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=54.0" data-at="54.0"><b>0:54</b><span>All six checks ran outside the timer.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=57.4" data-at="57.4"><b>0:57</b><span>I moved the timer. Now it covers all six.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=61.5" data-at="61.5"><b>1:01</b><span>Two suites saw gains. I’d test our service before budgeting.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=66.6" data-at="66.6"><b>1:06</b><span>Now a release note. Did indexing fall by 50 milliseconds?</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=72.0" data-at="72.0"><b>1:12</b><span>Llama picked B. Both comparisons favored the first option.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=76.8" data-at="76.8"><b>1:16</b><span>The reader found the match. Code verified the math.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=81.1" data-at="81.1"><b>1:21</b><span>Two fewer calls saved 284 tokens.</span></a></li>
+<li><a href="media/EchoProof-demo-v75.mp4#t=85.0" data-at="85.0"><b>1:25</b><span>Down to 200. Down by 50.</span></a></li></ol><a href="media/EchoProof-demo-v75.vtt" download>English captions (.vtt)</a></details>
+</div></section>
+<section class="wrap evidence" id="evidence">
+<div class="heading"><div><p class="label">Sentry Agent Tracing</p><h2>Check the evidence</h2></div></div>
+<p class="hint">Open a figure to zoom in. Match the first eight characters of each trace ID with the runs above. Sentry shows the counts and timing. The local records identify the reports behind each count.</p>
+<div class="views">
+<figure id="fig-overview" tabindex="-1"><a href="media/overview.jpg" aria-label="View full size. Sentry trace list showing three EchoProof runs with zero errors, one model call each and tool counts of seven, one and seven."><img loading="lazy" src="media/overview.jpg" alt="Sentry trace list showing three EchoProof runs with zero errors, one model call each and tool counts of seven, one and seven."></a><figcaption><h3>Three runs. Zero recorded errors.</h3><p>Match the IDs to the comparison. The baseline used one tool. The checked runs added four method checks and two citation lookups.</p></figcaption></figure>
+<figure id="fig-proposal" tabindex="-1"><a href="media/proposal.jpg" aria-label="View full size. Sentry Agent Activity showing the Llama call, 450 tokens, two proposed experiments and the method and citation checks."><img loading="lazy" src="media/proposal.jpg" alt="Sentry Agent Activity showing the Llama call, 450 tokens, two proposed experiments and the method and citation checks."></a><figcaption><h3>Llama proposed two experiments</h3><p>In 47cab85d, the chat took 11.83 seconds and used 411 input and 39 output tokens. The model grouped the four supplied reports.</p></figcaption></figure>
+<figure id="fig-resolve-origins" tabindex="-1"><a href="media/resolve-origins.jpg" aria-label="View full size. Sentry waterfall for 47cab85d showing one rejected assignment, two references and one qualifying origin."><img loading="lazy" src="media/resolve-origins.jpg" alt="Sentry waterfall for 47cab85d showing one rejected assignment, two references and one qualifying origin."></a><figcaption><h3>Only one qualified for 25%</h3><p>The verifier followed two references and changed one assignment. In the local log, Phoronix dropped out because its summary gave no average.</p></figcaption></figure>
+<figure id="fig-verdict" tabindex="-1"><a href="media/verdict.png" aria-label="View full size. Sentry result excerpts from e290b979, 47cab85d and 252f381d. The count changes from two to one and back to two."><img loading="lazy" src="media/verdict.png" alt="Sentry result excerpts from e290b979, 47cab85d and 252f381d. The count changes from two to one and back to two."></a><figcaption><h3>Why bring Phoronix back?</h3><p>Both experiments showed some improvement. Always discarding the second one would give the wrong answer to the broader question. The three crops show the Sentry attributes side by side.</p></figcaption></figure>
+<figure id="fig-timing" tabindex="-1"><a href="media/timing.png" aria-label="View full size. Diagram drawn from SDK timestamps. The 0.374 ms timer covered zero of six checks. The corrected 15.145 ms timer covered all six."><img loading="lazy" src="media/timing.png" alt="Diagram drawn from SDK timestamps. The 0.374 ms timer covered zero of six checks. The corrected 15.145 ms timer covered all six."></a><figcaption><h3>A longer timer told the truth</h3><p>The 0.374 ms decision span started after every check had finished. Moving the timer around the verification code captured all six checks in 15.145 ms. Diagram from recorded SDK timestamps.</p></figcaption></figure>
+<figure id="fig-indexing" tabindex="-1"><a href="media/indexing.png" aria-label="View full size. Chart derived from two Sentry traces. Removing two 142-token calls reduced the total from 752 to 468."><img loading="lazy" src="media/indexing.png" alt="Chart derived from two Sentry traces. Removing two 142-token calls reduced the total from 752 to 468."></a><figcaption><h3>284 tokens spent after a hold</h3><p>On one indexing claim, the first reader found the right passage. Verifying 250 minus 200 ms avoided two follow-up calls. The chart compares 752 and 468 tokens. Changing the claimed drop to 200 ms still triggered a hold.</p></figcaption></figure>
+</div>
+<details class="sources"><summary>Read the original benchmark reports</summary>
+<p><a href="https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython">CPython</a> reported 25% on pyperformance. <a href="https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/">AWS</a> and <a href="https://realpython.com/python311-new-features/">Real Python</a> cite that result. The full <a href="https://www.phoronix.com/review/python-311-performance/3">Phoronix review</a> reports 32% on a different suite. The summary given to the model mentioned only a gain.</p>
+<p>The release-note example compares Uber’s <a href="https://www.uber.com/us/en/blog/powering-billion-scale-vector-search-with-opensearch/">vector queries</a> with <a href="https://www.uber.com/us/en/blog/making-ubers-experiment-evaluation-engine-100x-faster/">indexing search suggestions</a>. Only the second supports a drop in p99 indexing latency from 250 to 200 ms.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><span>EchoProof AI &nbsp; / &nbsp; Recorded demo</span><a href="#decision">Back to the decision</a></div></footer>
+<dialog id="zoom" aria-labelledby="pictureTitle">
+<form method="dialog"><strong id="pictureTitle">Sentry evidence</strong><button type="button" id="sizeToggle" aria-pressed="false">Magnify</button><button autofocus>Close</button></form>
+<div tabindex="0" role="region" aria-label="Figure detail" id="viewport"><img id="detail" alt=""></div>
+</dialog>
+</body></html>

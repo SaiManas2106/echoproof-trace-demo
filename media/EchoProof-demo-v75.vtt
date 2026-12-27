@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.550
+Would you plan for a 25% speedup by upgrading Python?
+
+00:00:05.550 --> 00:00:10.000
+My first agent counted two independent tests.
+
+00:00:10.000 --> 00:00:14.000
+Sentry showed zero errors across three runs.
+
+00:00:14.000 --> 00:00:18.000
+But did both tests show 25%?
+
+00:00:18.000 --> 00:00:22.300
+I gave EchoProof four summaries and two links.
+
+00:00:22.300 --> 00:00:26.600
+Llama grouped the reports by who ran the tests.
+
+00:00:26.600 --> 00:00:30.500
+Tools checked the methods and both citations.
+
+00:00:30.500 --> 00:00:36.000
+Two articles cited the same experiment. That left two tests.
+
+00:00:36.000 --> 00:00:40.500
+The model proposed two. I traced what happened next.
+
+00:00:40.500 --> 00:00:45.200
+I checked for that exact average. One test dropped out.
+
+00:00:45.200 --> 00:00:49.500
+Only CPython supported that average.
+
+00:00:49.500 --> 00:00:54.000
+Then I spotted a suspiciously short span in Sentry.
+
+00:00:54.000 --> 00:00:57.400
+All six checks ran outside the timer.
+
+00:00:57.400 --> 00:01:01.500
+I moved the timer. Now it covers all six.
+
+00:01:01.500 --> 00:01:06.600
+Two suites saw gains. I’d test our service before budgeting.
+
+00:01:06.600 --> 00:01:12.000
+Now a release note. Did indexing fall by 50 milliseconds?
+
+00:01:12.000 --> 00:01:16.800
+Llama picked B. Both comparisons favored the first option.
+
+00:01:16.800 --> 00:01:21.100
+The reader found the match. Code verified the math.
+
+00:01:21.100 --> 00:01:25.000
+Two fewer calls saved 284 tokens.
+
+00:01:25.000 --> 00:01:30.000
+Down to 200. Down by 50.
+
