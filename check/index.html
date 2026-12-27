@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Check your own claim · EchoProof AI</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="check.css" />
+    <script defer src="latency.js"></script>
+    <script defer src="throughput.js"></script>
+    <script defer src="check.js"></script>
+    <script defer src="device.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../index.html" aria-label="EchoProof home"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 42 42"
+            width="36"
+            height="36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+          >
+            <circle cx="20" cy="21" r="18" />
+            <circle cx="24" cy="21" r="13" />
+            <circle cx="28" cy="21" r="8" /></svg
+          >EchoProof <sup>AI</sup></a
+        >
+        <a href="../index.html" class="back">Back to EchoProof</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <p class="label">Evidence lab &nbsp; / &nbsp; Browser check</p>
+          <h1>Check <em>your own</em> claim.</h1>
+          <p>
+            Paste a benchmark claim and the reports behind it. See which numbers
+            match and which reports cite the same test.
+          </p>
+        </div>
+        <div
+          class="samples"
+          role="group"
+          aria-label="Load an example or start fresh"
+        >
+          <button id="sample-time" type="button">Latency</button>
+          <button id="sample-python" type="button">Python</button>
+          <button id="clear" type="button">Start blank</button>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to run the browser check.</noscript>
+      <div class="grid">
+        <form id="form" autocomplete="off" spellcheck="false">
+          <section class="question">
+            <label for="claim">What are you checking?</label>
+            <textarea
+              id="claim"
+              rows="2"
+              required
+              placeholder="Checkout p99 latency fell by 50 ms."
+            ></textarea>
+            <div
+              id="variants"
+              role="group"
+              aria-label="Change the example claim"
+            ></div>
+            <details class="guide">
+              <summary>Which claims can I check?</summary>
+              <p>
+                Use one short English measurement per report. Keep names,
+                versions and percentiles consistent. Try wording like this.
+              </p>
+              <ul>
+                <li>Atlas 2 was 18% faster on average than Atlas 1.</li>
+                <li>Search throughput increased by 15%.</li>
+                <li>
+                  Checkout p99 latency fell by 50 ms. Give both times in the
+                  report, for example “Checkout p99 latency fell from 250 ms to
+                  200 ms.”
+                </li>
+              </ul>
+              <p>
+                A report can match a statement without proving it. The checker
+                cannot verify who performed a test, infer causation or predict
+                your workload. For other wording, use the local agent or review
+                the text yourself.
+              </p>
+            </details>
+          </section>
+          <div class="sectionHead">
+            <h2>Reports</h2>
+            <span id="limit"></span>
+          </div>
+          <div id="reports"></div>
+          <div class="formbar">
+            <button type="button" class="outline" id="add">+ Add report</button
+            ><button type="submit" class="primary">
+              Check claim <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="error" role="alert" id="error" hidden></p>
+          <p class="note">
+            Enter short excerpts, not links. Browser checks stay on this device.
+            Avoid confidential data.
+          </p>
+        </form>
+        <aside aria-label="Check results">
+          <section id="result" tabindex="-1" aria-labelledby="outcome">
+            <div class="resultTop">
+              <p class="label">Browser rules</p>
+              <span id="origin"></span>
+            </div>
+            <h2 id="outcome" aria-live="polite"></h2>
+            <p id="verdict"></p>
+            <button type="button" id="edit">Edit claim or reports ↑</button>
+            <div id="rows"></div>
+            <p id="boundary">
+              Matches describe the supplied text. Independence still needs human
+              review. This check creates no Sentry trace.
+            </p>
+          </section>
+          <section id="next" hidden>
+            <div id="optional" hidden>
+              <p class="label">Optional second reading</p>
+              <p id="method"></p>
+              <div class="formbar">
+                <button type="button" class="outline" id="review"></button
+                ><button type="button" id="stop" hidden>Cancel</button>
+              </div>
+              <div id="extra" aria-live="polite"></div>
+            </div>
+            <details class="guide" id="transfer">
+              <summary>Use the full Llama agent</summary>
+              <p>
+                Download your claim and reports as a JSON packet. Source links
+                are placeholders. The file contains your text.
+              </p>
+              <button type="button" id="download" class="outline">
+                Download packet
+              </button>
+              <p>
+                Follow the
+                <a
+                  href="https://github.com/SaiManas2106/echoproof-ai#run-locally"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >local setup guide</a
+                >, start Ollama with Llama 3.2 3B and open the Evidence Lab.
+                Choose <b>Import packet</b>, then <b>Choose file</b> and
+                <b>Investigate locally</b>.
+              </p>
+              <p>
+                The Python agent runs its own checks and records local spans.
+                Its result may differ from this browser check.
+              </p>
+            </details>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <template id="report">
+      <fieldset>
+        <legend></legend>
+        <button class="remove" type="button">Remove</button>
+        <label
+          >Source name<input class="publisher" placeholder="Lab or publication"
+        /></label>
+        <label
+          >Excerpt<textarea
+            class="excerpt"
+            rows="3"
+            required
+            placeholder="Paste one measured result here"
+          ></textarea>
+        </label>
+        <label class="citation">Evidence<select class="link"></select></label>
+      </fieldset>
+    </template>
+  </body>
+</html>
